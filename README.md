@@ -22,12 +22,12 @@ cd sistem-karyawan
 buat databasenya di laragon dengan sistem-karaywan
 lalu hubungkan ke laravelnya. edit di .env
 
-[DB_CONNECTION=mysql
+DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=sistem_karyawan
 DB_USERNAME=root
-DB_PASSWORD=]
+DB_PASSWORD=
 
 setelah selesai jangan lupa
 php artisan migrate
