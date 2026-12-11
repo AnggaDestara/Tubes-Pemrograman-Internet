@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Jabatan;
+use App\Models\Prodi;
 use App\Models\Syarat;
 use App\Models\User;
 
@@ -13,6 +14,8 @@ class HomeController extends Controller
     {
         return view('beranda', [
             'jabatans' => Jabatan::withCount('syarats')->orderBy('urutan')->get(),
+            'prodis' => Prodi::withCount(['users' => fn ($q) => $q->where('role', User::ROLE_DOSEN)->where('aktif', true)])
+                ->orderBy('nama')->get(),
             'jumlahDosen' => User::where('role', User::ROLE_DOSEN)->where('aktif', true)->count(),
             'jumlahSyarat' => Syarat::count(),
         ]);

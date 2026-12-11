@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Jabatan;
+use App\Models\Prodi;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,7 +16,8 @@ class UserController extends Controller
 {
     public function index(Request $request)
     {
-        $users = User::with('jabatan')
+        $users = User::with(['jabatan', 'prodi'])
+            ->when($request->filled('prodi_id'), fn ($q) => $q->where('prodi_id', $request->prodi_id))
             ->when($request->filled('q'), function ($q) use ($request) {
                 $kata = '%'.$request->q.'%';
                 $q->where(fn ($w) => $w->where('name', 'like', $kata)
@@ -27,12 +29,16 @@ class UserController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('admin.users.index', ['users' => $users]);
+        return view('admin.users.index', ['users' => $users, 'prodis' => Prodi::orderBy('nama')->get()]);
     }
 
     public function create()
     {
-        return view('admin.users.form', ['user' => new User(['aktif' => true, 'role' => User::ROLE_DOSEN]), 'jabatans' => Jabatan::orderBy('urutan')->get()]);
+        return view('admin.users.form', [
+            'user' => new User(['aktif' => true, 'role' => User::ROLE_DOSEN]),
+            'jabatans' => Jabatan::orderBy('urutan')->get(),
+            'prodis' => Prodi::orderBy('nama')->get(),
+        ]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -47,7 +53,11 @@ class UserController extends Controller
 
     public function edit(User $user)
     {
-        return view('admin.users.form', ['user' => $user, 'jabatans' => Jabatan::orderBy('urutan')->get()]);
+        return view('admin.users.form', [
+            'user' => $user,
+            'jabatans' => Jabatan::orderBy('urutan')->get(),
+            'prodis' => Prodi::orderBy('nama')->get(),
+        ]);
     }
 
     public function update(Request $request, User $user): RedirectResponse
@@ -88,7 +98,7 @@ class UserController extends Controller
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user?->id)],
             'role' => ['required', Rule::in(array_keys(User::ROLES))],
             'nip' => ['nullable', 'string', 'max:50', Rule::unique('users', 'nip')->ignore($user?->id)],
-            'prodi' => ['nullable', 'string', 'max:255'],
+            'prodi_id' => ['nullable', 'exists:prodis,id'],
             'jabatan_id' => ['nullable', 'exists:jabatans,id'],
             'password' => [$user ? 'nullable' : 'required', 'string', 'min:8'],
         ]);

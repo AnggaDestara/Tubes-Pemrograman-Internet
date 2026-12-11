@@ -11,7 +11,7 @@ class ProfilController extends Controller
 {
     public function edit()
     {
-        return view('profil.edit', ['user' => Auth::user()->load('jabatan')]);
+        return view('profil.edit', ['user' => Auth::user()->load(['jabatan', 'prodi'])]);
     }
 
     public function update(Request $request): RedirectResponse
