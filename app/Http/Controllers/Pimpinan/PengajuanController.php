@@ -19,22 +19,18 @@ class PengajuanController extends Controller
 
     public function index(Request $request)
     {
-        $pengajuans = Pengajuan::with(['user.jabatan', 'user.prodi', 'jabatanTujuan'])
+        $pengajuans = Pengajuan::with(['user.jabatan', 'jabatanTujuan'])
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
-            ->when($request->filled('prodi_id'), fn ($q) => $q->whereHas('user', fn ($u) => $u->where('prodi_id', $request->prodi_id)))
             ->latest()
             ->paginate(10)
             ->withQueryString();
 
-        return view('pimpinan.pengajuan.index', [
-            'pengajuans' => $pengajuans,
-            'prodis' => \App\Models\Prodi::orderBy('nama')->get(),
-        ]);
+        return view('pimpinan.pengajuan.index', ['pengajuans' => $pengajuans]);
     }
 
     public function show(Pengajuan $pengajuan)
     {
-        $pengajuan->load(['user.jabatan', 'user.prodi', 'jabatanTujuan', 'pemutus']);
+        $pengajuan->load(['user.jabatan', 'jabatanTujuan', 'pemutus']);
         $dosen = $pengajuan->user;
 
         $kinerjas = $dosen->kinerjas()

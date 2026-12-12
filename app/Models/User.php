@@ -18,11 +18,11 @@ class User extends Authenticatable
     public const ROLES = [
         self::ROLE_ADMIN => 'Admin',
         self::ROLE_DOSEN => 'Dosen / Tenaga Pendidik',
-        self::ROLE_PIMPINAN => 'Pimpinan (Dekan / Ketua Prodi)',
+        self::ROLE_PIMPINAN => 'Pimpinan (Ketua Prodi)',
     ];
 
     protected $fillable = [
-        'name', 'email', 'password', 'role', 'nip', 'prodi_id', 'jabatan_id', 'aktif',
+        'name', 'email', 'password', 'role', 'nip', 'jabatan_id', 'aktif',
     ];
 
     protected $hidden = ['password', 'remember_token'];
@@ -34,11 +34,6 @@ class User extends Authenticatable
             'password' => 'hashed',
             'aktif' => 'boolean',
         ];
-    }
-
-    public function prodi(): BelongsTo
-    {
-        return $this->belongsTo(Prodi::class);
     }
 
     public function jabatan(): BelongsTo

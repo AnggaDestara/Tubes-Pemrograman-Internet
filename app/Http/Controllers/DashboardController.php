@@ -4,12 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Jabatan;
 use App\Models\Pengajuan;
-use App\Models\Prodi;
 use App\Models\Syarat;
 use App\Models\User;
 use App\Services\ProgresService;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
@@ -29,7 +27,6 @@ class DashboardController extends Controller
         return view('dashboard.admin', [
             'jumlahAkun' => User::count(),
             'jumlahDosen' => User::where('role', User::ROLE_DOSEN)->count(),
-            'jumlahProdi' => Prodi::count(),
             'jumlahJabatan' => Jabatan::count(),
             'jumlahSyarat' => Syarat::count(),
             'menunggu' => Pengajuan::where('status', Pengajuan::MENUNGGU)->count(),
@@ -48,11 +45,10 @@ class DashboardController extends Controller
         ]);
     }
 
-    public function pimpinan(Request $request, ProgresService $progres)
+    public function pimpinan(ProgresService $progres)
     {
-        $dosens = User::with(['jabatan', 'prodi'])
+        $dosens = User::with('jabatan')
             ->where('role', User::ROLE_DOSEN)->where('aktif', true)
-            ->when($request->filled('prodi_id'), fn ($q) => $q->where('prodi_id', $request->prodi_id))
             ->orderBy('name')->get()
             ->map(function (User $dosen) use ($progres) {
                 $hasil = $progres->hitung($dosen);
@@ -65,7 +61,6 @@ class DashboardController extends Controller
 
         return view('dashboard.pimpinan', [
             'dosens' => $dosens,
-            'prodis' => Prodi::orderBy('nama')->get(),
             'menunggu' => Pengajuan::where('status', Pengajuan::MENUNGGU)->count(),
         ]);
     }
