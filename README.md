@@ -29,10 +29,9 @@ dibuka kapan saja dan di mana saja.
 
 ## Fitur utama
 
-- **Login berbasis peran** dengan halaman berbeda untuk Admin, Dosen, Pimpinan, dan Guest.
-- **Identitas program studi** (nama dan singkatan) diatur lewat konfigurasi dan tampil di navigasi, beranda, dashboard, dan footer.
+- **Login berbasis role** dengan halaman berbeda untuk Admin, Dosen, Pimpinan, dan Guest.
+- **Identitas program studi** diatur lewat konfigurasi dan tampil di navigasi, beranda, dashboard, dan footer.
 - **Pengelolaan data** (tambah, lihat, ubah, hapus): akun/karyawan, jabatan, syarat kenaikan, kinerja, dokumen.
-- **Tema merah marun** dengan tampilan responsif.
 - **Persentase progres** per dosen menuju jenjang jabatan berikutnya, lengkap dengan rincian per syarat.
 - **Notifikasi otomatis**: progres terbaru, status layak naik jabatan, pengajuan baru, dan keputusan pimpinan.
 - **Pengajuan kenaikan jabatan** oleh dosen, **verifikasi** (setuju/tolak) oleh pimpinan.
